@@ -1,7 +1,6 @@
 package com.hasankaya.livingstickman.ai
 
 import kotlinx.coroutines.CancellationException
-import java.io.IOException
 
 internal class GeminiChatEngine(
     private val gateway: GeminiGateway,
@@ -42,16 +41,27 @@ internal class GeminiChatEngine(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: GeminiFailureException) {
-            ChatResult.Failure(
-                ChatFailure.Rejected(
-                    code = exception.code,
-                    message = exception.message ?: "Gemini isteği başarısız.",
-                ),
-            )
-        } catch (exception: IOException) {
-            ChatResult.Failure(ChatFailure.Offline)
+            ChatResult.Failure(failureFor(exception.code))
         } catch (exception: Exception) {
-            ChatResult.Failure(ChatFailure.InvalidResponse)
+            ChatResult.Failure(failureFor(GeminiErrorMapper.codeFor(exception)))
         }
+    }
+
+    /**
+     * Hata koduna göre arayüze giden hatayı üretir. Kullanıcıya giden metinler
+     * sabittir; istisna sınıfı veya mesajı hiçbir zaman buraya taşınmaz.
+     */
+    private fun failureFor(code: String): ChatFailure = when (code) {
+        RejectCodes.OFFLINE -> ChatFailure.Offline
+
+        RejectCodes.EMPTY_RESPONSE,
+        RejectCodes.INVALID_SERVER_RESPONSE -> ChatFailure.InvalidResponse
+
+        RejectCodes.BLOCKED -> ChatFailure.Rejected(code, "Mesaj engellendi.")
+        RejectCodes.QUOTA -> ChatFailure.Rejected(code, "Kullanım sınırına ulaşıldı.")
+        RejectCodes.SERVICE_UNAVAILABLE ->
+            ChatFailure.Rejected(code, "Hizmet şu anda kullanılamıyor.")
+
+        else -> ChatFailure.Rejected(RejectCodes.UNKNOWN, "Beklenmeyen bir hata oluştu.")
     }
 }
