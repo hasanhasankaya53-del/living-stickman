@@ -1,0 +1,36 @@
+
+name: Living Stickman AI Team
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/ai-team/**"
+      - ".github/workflows/ai-team.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-ai-team:
+    name: Check AI Team Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile tools/ai-team/coordinator.py
+          python -m py_compile tools/ai-team/review.py
+
+      - name: Check task structure
+        run: |
+          python tools/ai-team/review.py
+          
