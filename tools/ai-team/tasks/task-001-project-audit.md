@@ -1,29 +1,49 @@
-
 # Görev 001 - Living Stickman Proje İncelemesi
 
-## Amaç
-Living Stickman Android projesinin mevcut durumunu incelemek.
+- Görev kimliği: task-001
+- Proje: Living Stickman
+- Durum: Bekliyor
 
-## ChatGPT görevi
-- Proje mimarisini incele.
-- Mevcut özellikleri belirle.
-- Derleme ve çalışma zamanı risklerini araştır.
-- Öncelikli geliştirme görevlerini sırala.
+## Görev açıklaması
 
-## Claude görevi
-- Aynı projeyi bağımsız olarak incele.
-- Kod kalitesini değerlendir.
-- Bulduğu sorunları dosya yollarıyla açıkla.
-- İyileştirme önerileri hazırla.
+Living Stickman Android projesinin mevcut durumunu kapsamlı şekilde incelemek.
 
-## Ortak değerlendirme
-ChatGPT ve Claude'un bulguları karşılaştırılacak.
+Projenin mimarisini, Kotlin kodlarını, Jetpack Compose arayüzünü, karakter sistemini, Firebase AI Logic bağlantısını ve GitHub Actions süreçlerini değerlendir.
 
-## Kısıtlamalar
-- Mevcut özellikleri izinsiz silme.
-- API anahtarlarını kaynak koda ekleme.
-- Kullanıcı onayı olmadan büyük değişiklik yapma.
-- Test edilmemiş kodu hazır olarak sunma.
+## ChatGPT incelemesi
 
-## Sonuç
-Henüz tamamlanmadı.
+Henüz yapılmadı.
+
+ChatGPT'nin görevleri:
+- Proje mimarisini incelemek.
+- Mevcut özellikleri belirlemek.
+- Derleme ve çalışma zamanı risklerini araştırmak.
+- Öncelikli geliştirme görevlerini sıralamak.
+
+## Claude incelemesi
+
+Henüz yapılmadı.
+
+Claude'un görevleri:
+- Projeyi bağımsız olarak incelemek.
+- Kod kalitesini değerlendirmek.
+- Sorunları dosya yollarıyla açıklamak.
+- İyileştirme önerileri hazırlamak.
+
+## Ortak karar
+
+Henüz verilmedi.
+
+ChatGPT ve Claude'un incelemeleri karşılaştırılacak. Farklı görüşler gerekçeleriyle değerlendirilecek.
+
+## Uygulama ve test sonucu
+
+Henüz yapılmadı.
+
+## Güvenlik ve kısıtlamalar
+
+- Mevcut özellikler izinsiz silinmeyecek.
+- API anahtarları kaynak koda eklenmeyecek.
+- Büyük değişiklikler kullanıcı onayı olmadan uygulanmayacak.
+- Test edilmemiş kod başarılı olarak sunulmayacak.
+- 
