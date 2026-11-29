@@ -1,4 +1,3 @@
-
 package com.hasankaya.livingstickman.ai
 
 import android.util.Log
@@ -182,8 +181,8 @@ internal class FirebaseGeminiGateway : GeminiGateway {
                     LOG_EMPTY_RESPONSE
                 )
 
-                throw IllegalStateException(
-                    "Gemini sunucusu boş cevap döndürdü."
+                throw GeminiFailureException(
+                    code = RejectCodes.EMPTY_RESPONSE,
                 )
             }
 
@@ -195,8 +194,8 @@ internal class FirebaseGeminiGateway : GeminiGateway {
 
             if (finalAnswer.isEmpty()) {
 
-                throw IllegalStateException(
-                    "Gemini cevabı temizlendikten sonra boş kaldı."
+                throw GeminiFailureException(
+                    code = RejectCodes.EMPTY_RESPONSE,
                 )
             }
 
@@ -224,6 +223,11 @@ internal class FirebaseGeminiGateway : GeminiGateway {
 
             throw exception
 
+        } catch (exception: GeminiFailureException) {
+
+            // Kendi ürettiğimiz hata kodunu yeniden sarmadan ilet.
+            throw exception
+
         } catch (exception: Exception) {
 
             // -------------------------------------------------
@@ -243,7 +247,7 @@ internal class FirebaseGeminiGateway : GeminiGateway {
             // -------------------------------------------------
 
             throw GeminiFailureException(
-                code = RejectCodes.UNKNOWN,
+                code = GeminiErrorMapper.codeFor(exception),
                 cause = exception,
             )
         }
